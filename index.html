@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EE/CS 職涯導航｜電資工程師與電機系組別全解析</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Google Fonts: Inter 與 Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            slate: {
+              850: '#172033',
+              900: '#0f172a',
+              950: '#090d16',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950 flex flex-col min-h-screen">
+
+  <!-- 1. 頂部導覽列 (Navigation Bar) -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-slate-950/85 border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <button onclick="switchView('home')" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+            <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+            </svg>
+          </div>
+          <span class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-200 to-cyan-300 bg-clip-text text-transparent">
+            EE/CS 職涯導航
+          </span>
+        </button>
+
+        <!-- 桌面版導覽頁籤 -->
+        <nav class="hidden md:flex items-center space-x-2">
+          <button id="nav-home" onclick="switchView('home')" class="px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">
+            主頁 (Home)
+          </button>
+          <button id="nav-roles" onclick="switchView('roles')" class="px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 text-slate-300 hover:text-white hover:bg-slate-800/70">
+            職位分類與組別介紹 (Divisions & Roles)
+          </button>
+        </nav>
+
+        <!-- 快速搜尋入口 (桌面版 & 手機版按鈕) -->
+        <div class="flex items-center gap-2">
+          <button onclick="openQuickSearch()" class="flex items-center gap-2 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-400 hover:text-cyan-300 text-xs sm:text-sm transition-colors">
+            <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <span class="hidden sm:inline">搜尋技能 / 職位...</span>
+            <span class="sm:hidden">搜尋</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 手機版導覽頁籤列 -->
+      <div class="flex md:hidden border-t border-slate-800/80 py-2 gap-2">
+        <button id="mobile-nav-home" onclick="switchView('home')" class="flex-1 py-2 rounded-xl text-xs font-bold text-center transition-all bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">
+          主頁 (Home)
+        </button>
+        <button id="mobile-nav-roles" onclick="switchView('roles')" class="flex-1 py-2 rounded-xl text-xs font-bold text-center transition-all text-slate-400 bg-slate-900/60">
+          職位分類與組別介紹
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主要內容區塊 -->
+  <main class="flex-grow">
+
+    <!-- ========================================== -->
+    <!-- 2. 主頁視圖 (Home View)                     -->
+    <!-- ========================================== -->
+    <section id="view-home" class="block">
+      <!-- Hero Section -->
+      <div class="relative overflow-hidden border-b border-slate-800/80">
+        <!-- 背景光暈裝飾 -->
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-cyan-900/25 via-slate-950 to-slate-950 pointer-events-none"></div>
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+          <div class="max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs sm:text-sm font-medium mb-6">
+              <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+              電機資訊學院系所與科技業求職地圖
+            </div>
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight mb-6">
+              探索電資領域的無限可能：<br class="hidden sm:inline" />
+              <span class="bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 bg-clip-text text-transparent">
+                從電機組別到科技業核心職位
+              </span>
+            </h1>
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8 max-w-2xl">
+              電機系（EE）與資工系（CS）涵蓋從底層半導體物理、晶片設計，到上層韌體開發與 AI 演算法的完整技術光譜。透過本互動指南，快速掌握各組別的修課重點與對應工程師職涯藍圖。
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4">
+              <button onclick="switchView('roles')" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-base shadow-lg shadow-cyan-500/25 transition-all hover:-translate-y-0.5">
+                <span>立即探索組別職位</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </button>
+              <button onclick="scrollToGuide()" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-slate-200 font-semibold text-base border border-slate-700 transition-colors">
+                <span>方向快速測驗引導</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 核心數據亮點卡片區 -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mt-14 sm:mt-16">
+            <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 backdrop-blur-sm">
+              <div class="text-3xl sm:text-4xl font-black text-cyan-400 mb-1">6 大組別</div>
+              <div class="text-sm font-bold text-white mb-1">完整涵蓋電機資訊核心學門</div>
+              <p class="text-xs sm:text-sm text-slate-400">包含積體電路、計算機、通訊、固態光電、電力能源與自動控制。</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 backdrop-blur-sm">
+              <div class="text-3xl sm:text-4xl font-black text-sky-400 mb-1">18+ 核心職缺</div>
+              <div class="text-sm font-bold text-white mb-1">對接台灣一線半導體與系統廠</div>
+              <p class="text-xs sm:text-sm text-slate-400">深度解析 IC 設計、FW 韌體、AI 演算法、PIE 製程整合等職位日常。</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 backdrop-blur-sm">
+              <div class="text-3xl sm:text-4xl font-black text-blue-400 mb-1">軟硬體整合</div>
+              <div class="text-sm font-bold text-white mb-1">AI 時代跨領域人才新趨勢</div>
+              <p class="text-xs sm:text-sm text-slate-400">從底層硬體加速器架構到高階模型部署，掌握跨界關鍵技能樹。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 「如何選擇適合的電資路線？」快速引導卡片 -->
+      <div id="route-guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-3">如何選擇適合的電資路線？</h2>
+          <p class="text-sm sm:text-base text-slate-400">
+            根據你偏好的學習領域與工作型態，點擊下方三大技術方向，系統將自動為你篩選對應的電機組別與工程師職位。
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- 方向一：偏硬體電路與系統 -->
+          <div onclick="jumpToFilteredRoles('hardware')" class="group cursor-pointer rounded-2xl bg-slate-900 border border-slate-800 hover:border-cyan-500/60 p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-cyan-500/10 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+                </svg>
+              </div>
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-slate-800 text-cyan-300 text-xs font-semibold mb-3">方向一｜電路與系統設計</span>
+              <h3 class="text-xl font-bold text-white mb-2 group-hover:text-cyan-300 transition-colors">偏硬體電路與電源架構</h3>
+              <p class="text-sm text-slate-400 leading-relaxed mb-6">
+                喜歡電子學、邏輯設計、畫電路圖或使用示波器量測訊號？適合往晶片設計、高頻射頻或電力電子硬體研發邁進。
+              </p>
+            </div>
+            <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-cyan-400">
+              <span>對應：ICS 積體電路、電力能源、通訊 RF</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </div>
+
+          <!-- 方向二：偏軟體與演算法 -->
+          <div onclick="jumpToFilteredRoles('software')" class="group cursor-pointer rounded-2xl bg-slate-900 border border-slate-800 hover:border-blue-500/60 p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/10 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-blue-500/15 text-blue-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                </svg>
+              </div>
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-slate-800 text-blue-300 text-xs font-semibold mb-3">方向二｜程式與數學模型</span>
+              <h3 class="text-xl font-bold text-white mb-2 group-hover:text-blue-300 transition-colors">偏軟體開發與演算法</h3>
+              <p class="text-sm text-slate-400 leading-relaxed mb-6">
+                熱愛寫程式（C/C++、Python）、資料結構與線性代數？可選擇底層韌體驅動開發、通訊訊號處理、機器人控制或 AI 演算法。
+              </p>
+            </div>
+            <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-blue-400">
+              <span>對應：計算機 CS、通訊訊號、自動控制</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </div>
+
+          <!-- 方向三：偏物理與半導體製程 -->
+          <div onclick="jumpToFilteredRoles('physics')" class="group cursor-pointer rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-500/10 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                </svg>
+              </div>
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-slate-800 text-emerald-300 text-xs font-semibold mb-3">方向三｜材料與元件物理</span>
+              <h3 class="text-xl font-bold text-white mb-2 group-hover:text-emerald-300 transition-colors">偏物理特性與晶圓製程</h3>
+              <p class="text-sm text-slate-400 leading-relaxed mb-6">
+                對近代物理、半導體元件特性、光電雷射或先進製程有濃厚興趣？晶圓代工龍頭與光電大廠需要大量元件與製程整合人才。
+              </p>
+            </div>
+            <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-emerald-400">
+              <span>對應：固態電子與光電組</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 3. 職位分類與組別介紹視圖 (Divisions & Roles)-->
+    <!-- ========================================== -->
+    <section id="view-roles" class="hidden py-10 sm:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- 頁面標題區 -->
+        <div class="mb-8">
+          <div class="flex items-center gap-2 text-xs font-semibold text-cyan-400 uppercase tracking-wider mb-2">
+            <span>Divisions & Engineering Roles</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-black text-white mb-2">電機系組別與工程師職位總覽</h1>
+          <p class="text-sm sm:text-base text-slate-400">
+            點擊下方組別篩選器或輸入技能關鍵字（如 <code class="text-cyan-300 bg-slate-900 px-1.5 py-0.5 rounded">Verilog</code>、<code class="text-cyan-300 bg-slate-900 px-1.5 py-0.5 rounded">C++</code>、<code class="text-cyan-300 bg-slate-900 px-1.5 py-0.5 rounded">Python</code>、<code class="text-cyan-300 bg-slate-900 px-1.5 py-0.5 rounded">SPICE</code>），點擊任一職位即可查看完整職務解析。
+          </p>
+        </div>
+
+        <!-- 控制面板：分類篩選按鈕 + 關鍵字即時搜尋框 -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 mb-8 shadow-lg">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <!-- 組別分類篩選按鈕群 -->
+            <div id="filter-buttons" class="flex flex-wrap gap-2">
+              <!-- 由 JavaScript 動態渲染 -->
+            </div>
+
+            <!-- 關鍵字即時搜尋框 -->
+            <div class="relative w-full lg:w-80 shrink-0">
+              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+              </div>
+              <input
+                type="text"
+                id="search-input"
+                oninput="handleSearchInput(this.value)"
+                placeholder="搜尋職位、技能 (如 Verilog, C++)..."
+                class="w-full pl-10 pr-9 py-2.5 bg-slate-950 border border-slate-700/90 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors"
+              />
+              <button
+                id="clear-search-btn"
+                onclick="clearSearch()"
+                class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-white"
+                title="清除搜尋"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- 篩選狀態提示列 -->
+          <div id="filter-status-bar" class="mt-3 pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+            <span id="result-count">正在顯示全部 6 個組別</span>
+            <button id="reset-all-btn" onclick="resetFilters()" class="hidden text-cyan-400 hover:text-cyan-300 font-semibold underline">
+              重設所有篩選條件
+            </button>
+          </div>
+        </div>
+
+        <!-- 組別卡片網格區 -->
+        <div id="divisions-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- 由 JavaScript 動態渲染組別卡片 -->
+        </div>
+
+        <!-- 無搜尋結果提示畫面 -->
+        <div id="empty-state" class="hidden text-center py-16 px-4 bg-slate-900/50 border border-slate-800 rounded-2xl">
+          <div class="w-14 h-14 rounded-2xl bg-slate-800 text-slate-400 flex items-center justify-center mx-auto mb-4">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-1">找不到符合條件的組別或職位</h3>
+          <p class="text-sm text-slate-400 mb-5">請嘗試更換關鍵字（例如：IC、韌體、Python、台積電）或切換其他組別分類。</p>
+          <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition-colors">
+            顯示全部組別
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾 Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950 py-8 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-slate-300">EE/CS 職涯導航</span>
+        <span>•</span>
+        <span>電資工程師與電機系組別職涯指南</span>
+      </div>
+      <div>
+        資料涵蓋：積體電路、計算機科學、通訊訊號、固態光電、電力能源、自動控制
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- 4. 職位深度解析 Modal 彈跳視窗               -->
+  <!-- ========================================== -->
+  <div id="role-modal" class="hidden fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+    <!-- 背景遮罩 -->
+    <div onclick="closeRoleModal()" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm transition-opacity"></div>
+
+    <!-- Modal 內容容器 -->
+    <div class="flex min-h-full items-center justify-center p-4 sm:p-6">
+      <div class="relative w-full max-w-2xl rounded-3xl bg-slate-900 border border-slate-700/90 shadow-2xl shadow-black/60 overflow-hidden transform transition-all">
+        <!-- 頂部漸層裝飾條 -->
+        <div class="h-2 w-full bg-gradient-to-r from-cyan-400 via-sky-500 to-blue-600"></div>
+
+        <!-- Modal Header -->
+        <div class="px-6 pt-6 pb-4 border-b border-slate-800 flex items-start justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span id="modal-division-badge" class="px-2.5 py-0.5 rounded-lg bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-semibold">
+                組別名稱
+              </span>
+              <span id="modal-degree-badge" class="px-2.5 py-0.5 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium">
+                學歷建議
+              </span>
+            </div>
+            <h3 id="modal-role-title" class="text-xl sm:text-2xl font-black text-white">
+              職位名稱
+            </h3>
+            <p id="modal-role-en" class="text-xs sm:text-sm text-slate-400 font-mono mt-0.5">
+              English Title
+            </p>
+          </div>
+          <button onclick="closeRoleModal()" class="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors focus:outline-none" aria-label="關閉視窗">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="px-6 py-5 space-y-6 max-h-[72vh] overflow-y-auto">
+          <!-- 1. 日常工作內容 -->
+          <div>
+            <h4 class="flex items-center gap-2 text-sm font-bold text-cyan-400 uppercase tracking-wider mb-2.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              日常工作內容
+            </h4>
+            <ul id="modal-duties" class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc list-inside bg-slate-950/60 p-4 rounded-2xl border border-slate-800/80">
+              <!-- JS 填入 -->
+            </ul>
+          </div>
+
+          <!-- 2. 必備技能樹 (程式語言與 EDA 工具) -->
+          <div>
+            <h4 class="flex items-center gap-2 text-sm font-bold text-sky-400 uppercase tracking-wider mb-2.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+              </svg>
+              必備技能樹（程式語言與專業工具）
+            </h4>
+            <div id="modal-skills" class="flex flex-wrap gap-2">
+              <!-- JS 填入 -->
+            </div>
+          </div>
+
+          <!-- 3. 大學／研究所建議修課清單 -->
+          <div>
+            <h4 class="flex items-center gap-2 text-sm font-bold text-blue-400 uppercase tracking-wider mb-2.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+              大學 / 研究所建議修課清單
+            </h4>
+            <div id="modal-courses" class="flex flex-wrap gap-2">
+              <!-- JS 填入 -->
+            </div>
+          </div>
+
+          <!-- 4. 典型代表企業類型 -->
+          <div>
+            <h4 class="flex items-center gap-2 text-sm font-bold text-emerald-400 uppercase tracking-wider mb-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+              </svg>
+              典型代表企業與產業類型
+            </h4>
+            <p id="modal-companies" class="text-sm text-slate-300 bg-slate-950/60 px-4 py-3 rounded-2xl border border-slate-800/80">
+              <!-- JS 填入 -->
+            </p>
+          </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="px-6 py-4 bg-slate-950/80 border-t border-slate-800 flex items-center justify-between">
+          <button id="modal-search-skill-btn" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 transition-colors">
+            在列表中查看同組別職位
+          </button>
+          <button onclick="closeRoleModal()" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold transition-colors">
+            關閉視窗
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- JavaScript 互動邏輯與結構化資料庫            -->
+  <!-- ========================================== -->
+  <script>
+    // 1. 電資六大組別與詳細職位資料庫
+    const divisionsData = [
+      {
+        id: 'ics',
+        shortName: '積體電路 ICS',
+        name: '積體電路與系統組 (ICS)',
+        track: 'hardware',
+        trackLabel: '偏硬體電路',
+        badgeColor: 'cyan',
+        description: '專注於超大型積體電路（VLSI）設計，從架構規劃、RTL 邏輯撰寫、類比電路設計到實體晶片佈局驗證，是台灣半導體 IC 設計產業的核心支柱。',
+        coreAreas: ['數位積體電路設計', '類比/混合訊號 IC', '計算機結構', '超大型積體電路系統'],
+        roles: [
+          {
+            id: 'digital-ic',
+            title: '數位 IC 設計工程師',
+            enTitle: 'Digital IC Design Engineer (RTL)',
+            degree: '建議碩士學歷為主',
+            duties: [
+              '根據晶片規格書（Spec）設計微架構與資料路徑（Datapath）。',
+              '使用 Verilog / SystemVerilog 撰寫可合成的 RTL 程式碼。',
+              '執行邏輯合成（Synthesis）、靜態時序分析（STA）與功耗面積優化（PPA）。',
+              '與驗證團隊（DV）及實體設計（APR）工程師協作除錯直至 Tape-out（下線）。'
+            ],
+            skills: ['Verilog', 'SystemVerilog', 'Design Compiler', 'PrimeTime (STA)', 'Linux / Shell', 'Python / Perl', 'AMBA AXI 協定'],
+            courses: ['數位邏輯設計', '計算機組織與結構', '超大型積體電路設計導論 (VLSI)', '數位積體電路', '積體電路設計實驗'],
+            companies: '一線 IC 設計大廠（聯發科、瑞昱、聯詠、群聯、慧榮）、AI 晶片新創、國際晶片大廠（NVIDIA、Qualcomm、AMD）'
+          },
+          {
+            id: 'analog-ic',
+            title: '類比 IC 設計工程師',
+            enTitle: 'Analog / Mixed-Signal IC Design Engineer',
+            degree: '強烈建議碩士以上學歷',
+            duties: [
+              '設計電源管理（PMIC）、高速傳輸介面（SerDes）、資料轉換器（ADC/DAC）或鎖相迴路（PLL）。',
+              '使用 SPICE 模擬軟體驗證電路在各種製程、電壓、溫度（PVT）下的穩定度。',
+              '指導 Layout 工程師進行類比元件匹配佈局，並執行佈局後模擬（Post-Sim）。',
+              '晶片回片後於實驗室使用高頻示波器、頻譜分析儀進行實測驗證。'
+            ],
+            skills: ['Cadence Virtuoso', 'HSPICE / Spectre', 'Calibre (DRC/LVS)', '類比電路分析', 'PCB 除錯與儀器量測'],
+            courses: ['電子學（一）（二）（三）', '類比積體電路設計', '電源管理積體電路', '高速介面電路設計', '資料轉換器設計'],
+            companies: '電源管理 IC 廠（立錡、矽力-KY、致新）、高速傳輸晶片廠（譜瑞、祥碩）、大型設計廠類比部門'
+          },
+          {
+            id: 'dv-apr',
+            title: '數位驗證 / APR 實體設計工程師',
+            enTitle: 'Design Verification (DV) / Physical Design (APR)',
+            degree: '大學或碩士皆可（碩士起薪較高）',
+            duties: [
+              'DV 驗證：建置 UVM 驗證平台、撰寫隨機測試案例（Testbench）與覆蓋率分析，確保晶片功能零臭蟲。',
+              'APR 佈局：負責 Floorplan、繞線（Place & Route）、時脈樹合成（CTS）與實體簽核（Sign-off）。'
+            ],
+            skills: ['SystemVerilog / UVM', 'VCS / Verdi', 'Innovus / ICC2', 'TCL Scripting', 'Verilog', 'STA 時序分析'],
+            courses: ['數位系統設計', 'VLSI 實體設計自動化 (EDA)', '硬體描述語言', '計算機結構'],
+            companies: '各大 IC 設計公司（聯發科、聯詠、創意、世芯-KY）、EDA 工具大廠（Synopsys、Cadence）'
+          }
+        ]
+      },
+      {
+        id: 'cs',
+        shortName: '計算機科學 CS',
+        name: '計算機科學 / 資工組 (CS)',
+        track: 'software',
+        trackLabel: '偏軟體演算法',
+        badgeColor: 'blue',
+        description: '結合演算法、作業系統、電腦網路與人工智慧，負責讓硬體發揮最大效能的底層韌體、系統軟體以及上層 AI 智慧應用開發。',
+        coreAreas: ['演算法與資料結構', '作業系統與嵌入式系統', '機器學習與深度學習', '平行計算與編譯器'],
+        roles: [
+          {
+            id: 'firmware-eng',
+            title: '韌體工程師 (FW)',
+            enTitle: 'Firmware / Embedded Software Engineer',
+            degree: '大學或碩士皆可（電資背景極具優勢）',
+            duties: [
+              '撰寫微控制器（MCU）或系統單晶片（SoC）底層驅動程式（Driver）與開機程式（Bootloader）。',
+              '熟悉 I2C、SPI、UART、PCIe、USB 等硬體通訊介面協定除錯。',
+              '在 RTOS 或 Embedded Linux 環境下進行記憶體管理、功耗控制與效能調校。',
+              '看懂電路圖（Schematic）並配合硬體工程師進行 Bring-up（新板開機測試）。'
+            ],
+            skills: ['C / C++', 'Embedded Linux', 'RTOS (FreeRTOS)', 'ARM 架構', 'Git', '示波器與邏輯分析儀', 'I2C / SPI / PCIe'],
+            courses: ['計算機概論與程式設計', '資料結構', '作業系統', '嵌入式系統設計', '微處理機系統與實驗'],
+            companies: 'IC 設計軟韌體部門（聯發科、瑞昱、群聯）、系統代工廠（廣達、緯創、和碩、華碩）、網通廠（智邦、啟碁）'
+          },
+          {
+            id: 'ai-ml-eng',
+            title: 'AI / 機器學習演算法工程師',
+            enTitle: 'AI / Machine Learning Algorithm Engineer',
+            degree: '建議碩士以上學歷',
+            duties: [
+              '針對電腦視覺（CV）、自然語言處理（NLP）或生成式 AI 進行模型訓練與架構改良。',
+              '進行模型輕量化（量化 Quantization、剪枝 Pruning），將 AI 模型部署至邊緣裝置（Edge AI）或 NPU 晶片。',
+              '建立自動化資料處理管線（Data Pipeline）與模型評估指標。'
+            ],
+            skills: ['Python', 'PyTorch / TensorFlow', 'C++', 'CUDA / TensorRT', 'ONNX', '線性代數與機率統計', 'Docker'],
+            courses: ['線性代數', '機率與統計', '機器學習', '深度學習與電腦視覺', '平行程式設計'],
+            companies: 'AI 軟體與雲端服務商、IC 設計 AI 團隊（聯發科 NeuroPilot、耐能）、科技大廠研發中心（Google、Microsoft）'
+          },
+          {
+            id: 'swe-eng',
+            title: '系統軟體 / 後端工程師 (SWE)',
+            enTitle: 'System Software / Backend Engineer',
+            degree: '大學或碩士皆可',
+            duties: [
+              '開發高併發雲端服務、分散式系統架構、API 設計與資料庫效能優化。',
+              '開發系統層級工具、編譯器優化（LLVM）或高效能運算（HPC）框架。'
+            ],
+            skills: ['C++ / Go / Python / Java', 'Linux 系統程式設計', 'Docker / Kubernetes', 'SQL / NoSQL', '分散式系統', 'Git / CI/CD'],
+            courses: ['演算法', '作業系統', '計算機網路', '資料庫系統', '編譯器設計'],
+            companies: '純軟與雲端科技巨頭（Google、Amazon、LINE、Synology 群暉）、金融科技與大型電商平台'
+          }
+        ]
+      },
+      {
+        id: 'comm',
+        shortName: '通訊與訊號處理',
+        name: '通訊與訊號處理組 (Comm & DSP)',
+        track: 'software',
+        trackLabel: '軟硬跨界',
+        badgeColor: 'indigo',
+        description: '研究資訊如何透過有線與無線通道高速、可靠地傳輸，涵蓋 5G/6G 行動通訊、Wi-Fi 7、低軌衛星通訊、RF 射頻電路以及影像/語音數位訊號處理。',
+        coreAreas: ['數位通訊系統', '無線網路與通道編碼', '數位訊號處理 (DSP)', '微波工程與射頻電路'],
+        roles: [
+          {
+            id: 'comm-algo',
+            title: '通訊演算法工程師',
+            enTitle: 'Wireless Communication Algorithm Engineer',
+            degree: '建議碩士以上學歷',
+            duties: [
+              '設計與模擬 5G NR、Wi-Fi 7、藍牙或低軌衛星的實體層（PHY）基頻演算法（如 OFDM、MIMO、通道估測與等化）。',
+              '使用 MATLAB / C++ 建立系統級模擬平台（Link-level / System-level Simulation）。',
+              '將浮點數演算法轉換為定點數（Fixed-point）架構，交付數位 IC 設計團隊實作硬體。'
+            ],
+            skills: ['MATLAB', 'C / C++', 'Python', '數位通訊理論', 'MIMO / OFDM', 'Fixed-point 定點化模擬'],
+            courses: ['訊號與系統', '機率與隨機過程', '數位通訊', '數位訊號處理 (DSP)', '無線通訊網路'],
+            companies: '手機與網通晶片廠（聯發科、瑞昱、Qualcomm）、低軌衛星通訊設備廠（啟碁、耀登）'
+          },
+          {
+            id: 'rf-eng',
+            title: 'RF 射頻工程師',
+            enTitle: 'RF / Microwave Hardware Engineer',
+            degree: '建議碩士學歷為主',
+            duties: [
+              '設計高頻無線收發機前端電路（功率放大器 PA、低雜訊放大器 LNA、濾波器與天線匹配）。',
+              '使用電磁模擬軟體（HFSS、ADS）進行高頻訊號完整性與輻射干擾（EMI/EMC）分析。',
+              '操作網路分析儀（VNA）、頻譜分析儀進行射頻參數（S參數、EVM）量測與調校。'
+            ],
+            skills: ['Keysight ADS', 'ANSYS HFSS', '網路分析儀 (VNA)', '電磁學與傳輸線理論', 'PCB 高頻佈局設計'],
+            courses: ['電磁學（一）（二）', '微波工程', '射頻積體電路設計 (RFIC)', '天線理論與設計'],
+            companies: '網通大廠（智易、中磊、啟碁）、手機品牌廠（Apple、華碩）、化合物半導體與射頻元件廠（穩懋、立積）'
+          },
+          {
+            id: 'dsp-isp',
+            title: '影像 / 語音訊號處理工程師 (ISP/DSP)',
+            enTitle: 'Image / Audio Signal Processing Engineer',
+            degree: '建議碩士學歷為主',
+            duties: [
+              '開發相機影像訊號處理管線（ISP，如降噪、HDR、自動白平衡與色彩還原）。',
+              '開發主動式降噪（ANC）、聲學回音消除（AEC）或語音增強演算法並移植至 DSP 晶片。'
+            ],
+            skills: ['C / C++', 'MATLAB', 'Python / OpenCV', 'DSP 晶片架構優化', '線性代數與濾波器設計'],
+            courses: ['數位訊號處理', '數位影像處理', '適應性訊號處理', '多媒體壓縮技術'],
+            companies: '手機與監控晶片廠（聯發科、聯詠、安霸 Ambarella）、真無線藍牙耳機與聲學晶片廠（達發科技、瑞昱）'
+          }
+        ]
+      },
+      {
+        id: 'solid-state',
+        shortName: '固態與光電',
+        name: '固態電子與光電組 (Solid-State & Photonics)',
+        track: 'physics',
+        trackLabel: '偏物理製程',
+        badgeColor: 'emerald',
+        description: '深入微米與奈米尺度的半導體物理世界，研究先進電晶體元件（FinFET、GAA）、記憶體技術、晶圓製程整合以及雷射、顯示器與矽光子技術。',
+        coreAreas: ['半導體元件物理', '積體電路製程技術', '光電工程與雷射', '矽光子與顯示技術'],
+        roles: [
+          {
+            id: 'pie-eng',
+            title: '半導體製程整合工程師 (PIE)',
+            enTitle: 'Process Integration Engineer (PIE)',
+            degree: '建議碩士以上學歷',
+            duties: [
+              '統籌黃光、蝕刻、薄膜、擴散等各製程模組，確保整片晶圓的電性參數與良率（Yield）達標。',
+              '分析晶圓允收測試（WAT）與電性失效分析（FA）數據，找出製程異常根因。',
+              '作為晶圓廠與 IC 設計客戶之間的技術橋樑，協助新世代製程（如 2nm/3nm）導入量產。'
+            ],
+            skills: ['半導體元件物理', '統計製程管制 (SPC)', 'JMP / Python 數據分析', '失效分析技術', '跨部門溝通協調'],
+            courses: ['近代物理', '固態電子學 / 半導體元件物理', '積體電路製程技術', '材料科學導論'],
+            companies: '晶圓代工龍頭（台積電 TSMC、聯電 UMC、世界先進）、記憶體大廠（美光 Micron、南亞科、華邦電）'
+          },
+          {
+            id: 'device-eng',
+            title: '元件工程師 / TCAD 模擬工程師',
+            enTitle: 'Semiconductor Device / TCAD Engineer',
+            degree: '建議碩士或博士學歷',
+            duties: [
+              '設計新世代電晶體結構（如 GAA 奈米片、化合物半導體 GaN/SiC）與 SPICE 元件模型萃取。',
+              '使用 TCAD 物理模擬軟體預測元件電流電壓特性、短通道效應與可靠度壽命。'
+            ],
+            skills: ['Sentaurus TCAD', 'HSPICE Model 萃取', '元件物理量測儀器', 'Python / MATLAB', '量子力學與固態物理'],
+            courses: ['固態物理', '高等半導體元件物理', '量子力學導論', '半導體量測技術'],
+            companies: '晶圓代工廠研發部門（台積電 R&D）、化合物半導體廠（穩懋、漢磊）、記憶體研發中心'
+          },
+          {
+            id: 'photonics-eng',
+            title: '光電與矽光子研發工程師',
+            enTitle: 'Photonics / Silicon Photonics Engineer',
+            degree: '建議碩士以上學歷',
+            duties: [
+              '開發高速光通訊收發模組、矽光子積體電路（Silicon Photonics）與共同封裝光學（CPO）技術。',
+              '進行光學波導模擬、雷射耦合對準與光電轉換效率測試。'
+            ],
+            skills: ['Lumerical / Zemax 光學模擬', '光電量測儀器', '波導光學理論', 'Python / MATLAB'],
+            courses: ['光電工程導論', '雷射原理', '光纖通訊', '電磁波與光波導'],
+            companies: '光通訊與光電大廠（光聖、聯亞、台積電矽光子團隊、友達、群創、大立光）'
+          }
+        ]
+      },
+      {
+        id: 'power',
+        shortName: '電力與能源',
+        name: '電力與能源組 (Power & Energy)',
+        track: 'hardware',
+        trackLabel: '偏硬體電路',
+        badgeColor: 'amber',
+        description: '聚焦於高效率電能轉換、AI 伺服器電源供應、電動車動力電控系統、智慧電網以及太陽能與儲能等再生能源關鍵技術。',
+        coreAreas: ['電力電子學', '電機機械與馬達控制', '電力系統分析', '新能源與儲能系統'],
+        roles: [
+          {
+            id: 'power-eng',
+            title: '電源研發工程師 (Power Supply)',
+            enTitle: 'Power Electronics Design Engineer',
+            degree: '大學或碩士皆可（碩士起薪較優）',
+            duties: [
+              '設計高功率密度切換式電源供應器（SMPS），應用於 AI 伺服器機櫃、資料中心與快充裝置。',
+              '選定拓撲架構（如 LLC、PFC、Buck/Boost），進行磁性元件（變壓器、電感）設計與熱流散熱評估。',
+              '執行安規認證測試、電磁干擾（EMI）濾波器設計與效率優化。'
+            ],
+            skills: ['SIMPLIS / PSIM / LTspice', 'PCB Layout 審核', '磁性元件設計', '示波器與電子負載量測', 'EMI/EMC 除錯'],
+            courses: ['電路學', '電子學', '電力電子學', '切換式電源轉換器設計', '控制系統'],
+            companies: '全球電源龍頭（台達電、光寶科、群光電能、康舒）、伺服器系統廠（廣達、緯穎）'
+          },
+          {
+            id: 'ee-hw-eng',
+            title: '硬體研發工程師 (EE)',
+            enTitle: 'Hardware System Design Engineer (EE)',
+            degree: '大學或碩士皆可',
+            duties: [
+              '負責主機板、AI 伺服器、筆電或網通產品的系統電路設計（Schematic）。',
+              '規劃 CPU/GPU 周邊供電（VRM）、高速訊號走線規範（Signal Integrity）與關鍵零組件選型（BOM）。',
+              '主導工廠試產（EVT/DVT/PVT）階段的硬體問題分析與解決。'
+            ],
+            skills: ['OrCAD / Allegro', '高速訊號完整性 (SI/PI)', '示波器量測', '電源樹 (Power Tree) 規劃', '跨團隊協作'],
+            courses: ['電路學', '電子學', '數位邏輯設計', '微處理機系統', '電磁學'],
+            companies: '品牌與代工系統大廠（華碩、技嘉、微星、廣達、緯創、鴻海、和碩）'
+          },
+          {
+            id: 'ev-motor-eng',
+            title: '電動車電控 / 馬達驅動工程師',
+            enTitle: 'EV Powertrain & Motor Control Engineer',
+            degree: '建議碩士學歷為主',
+            duties: [
+              '開發電動車逆變器（Inverter）、車載充電器（OBC）與電池管理系統（BMS）。',
+              '撰寫永磁同步馬達（PMSM）向量控制（FOC）演算法並實作於車規級 DSP/MCU。'
+            ],
+            skills: ['C 語言 (嵌入式控制)', 'MATLAB / Simulink', 'TI C2000 DSP', '電力電子與馬達控制理論', 'CAN Bus 通訊協定'],
+            courses: ['電機機械', '電力電子學', '馬達控制與驅動', '自動控制系統'],
+            companies: '電動車供應鏈與動力系統廠（台達電電動車事業群、鴻海 MIH、致茂、東元）'
+          }
+        ]
+      },
+      {
+        id: 'control',
+        shortName: '自動控制',
+        name: '自動控制與機器人組 (Control & Robotics)',
+        track: 'software',
+        trackLabel: '軟硬整合',
+        badgeColor: 'purple',
+        description: '結合控制理論、感測器融合、機器視覺與即時系統，賦予無人機、自駕車、工業機械手臂與智慧製造設備精準感知與自主決策能力。',
+        coreAreas: ['線性與非線性控制理論', '機器人學與運動規劃', '感測器融合與 SLAM', '即時嵌入式控制'],
+        roles: [
+          {
+            id: 'control-eng',
+            title: '自動控制工程師',
+            enTitle: 'Control Systems Engineer',
+            degree: '建議碩士學歷為主',
+            duties: [
+              '建立受控體（如精密定位平台、無人機、機械手臂）的數學動態模型。',
+              '設計 PID、狀態空間（State-Space）或模型預測控制（MPC）控制器，提升系統響應速度與抗干擾能力。',
+              '使用 Simulink 進行硬體迴路模擬（HIL）與實機參數調校。'
+            ],
+            skills: ['MATLAB / Simulink', 'C / C++', 'Python', '控制理論與系統鑑別', '感測器訊號濾波 (Kalman Filter)'],
+            courses: ['工程數學（微分方程、線性代數）', '自動控制系統', '現代控制理論', '數位控制系統'],
+            companies: '半導體設備商（ASML、Applied Materials 應材、上銀科技）、精密自動化與無人機大廠'
+          },
+          {
+            id: 'robotics-eng',
+            title: '機器人與自駕車演算法工程師',
+            enTitle: 'Robotics / Autonomous Driving Engineer',
+            degree: '建議碩士以上學歷',
+            duties: [
+              '開發即時定位與地圖構建（SLAM）、光達（LiDAR）與相機感測器融合（Sensor Fusion）演算法。',
+              '設計路徑規劃（Path Planning）與避障決策系統，並於 ROS / ROS 2 環境進行模擬與實車測試。'
+            ],
+            skills: ['C++', 'Python', 'ROS / ROS 2', 'OpenCV / PCL (點雲處理)', 'SLAM / 卡爾曼濾波器', 'Linux'],
+            courses: ['機器人學導論', '電腦視覺', '最佳化理論', '狀態估測與感測器融合'],
+            companies: '自主移動機器人（AMR）新創、自駕車研發團隊、智慧製造與協作型機器人公司（達明機器人、研華）'
+          }
+        ]
+      }
+    ];
+
+    // 2. 狀態管理 (State)
+    let state = {
+      currentView: 'home',      // 'home' | 'roles'
+      selectedDivision: 'all',  // 'all' | 'ics' | 'cs' | 'comm' | 'solid-state' | 'power' | 'control'
+      selectedTrack: 'all',     // 'all' | 'hardware' | 'software' | 'physics'
+      searchQuery: ''
+    };
+
+    // 3. 視圖切換邏輯 (SPA Navigation)
+    function switchView(viewName) {
+      state.currentView = viewName;
+      const homeView = document.getElementById('view-home');
+      const rolesView = document.getElementById('view-roles');
+
+      // 導覽列樣式元素
+      const navHome = document.getElementById('nav-home');
+      const navRoles = document.getElementById('nav-roles');
+      const mobileNavHome = document.getElementById('mobile-nav-home');
+      const mobileNavRoles = document.getElementById('mobile-nav-roles');
+
+      const activeDesktopClass = 'px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 bg-cyan-500/15 text-cyan-400 border border-cyan-500/30';
+      const inactiveDesktopClass = 'px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 text-slate-300 hover:text-white hover:bg-slate-800/70';
+
+      const activeMobileClass = 'flex-1 py-2 rounded-xl text-xs font-bold text-center transition-all bg-cyan-500/15 text-cyan-400 border border-cyan-500/30';
+      const inactiveMobileClass = 'flex-1 py-2 rounded-xl text-xs font-bold text-center transition-all text-slate-400 bg-slate-900/60';
+
+      if (viewName === 'home') {
+        homeView.classList.remove('hidden');
+        rolesView.classList.add('hidden');
+        navHome.className = activeDesktopClass;
+        navRoles.className = inactiveDesktopClass;
+        mobileNavHome.className = activeMobileClass;
+        mobileNavRoles.className = inactiveMobileClass;
+      } else {
+        homeView.classList.add('hidden');
+        rolesView.classList.remove('hidden');
+        navHome.className = inactiveDesktopClass;
+        navRoles.className = activeDesktopClass;
+        mobileNavHome.className = inactiveMobileClass;
+        mobileNavRoles.className = activeMobileClass;
+        renderFilterButtons();
+        renderDivisions();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 捲動至主頁方向引導區
+    function scrollToGuide() {
+      const el = document.getElementById('route-guide');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // 從主頁引導卡片跳轉並套用技術方向篩選
+    function jumpToFilteredRoles(track) {
+      state.selectedDivision = 'all';
+      state.selectedTrack = track;
+      state.searchQuery = '';
+      const searchInput = document.getElementById('search-input');
+      if (searchInput) searchInput.value = '';
+      switchView('roles');
+    }
+
+    // 導覽列快速搜尋入口
+    function openQuickSearch() {
+      switchView('roles');
+      setTimeout(() => {
+        const input = document.getElementById('search-input');
+        if (input) input.focus();
+      }, 150);
+    }
+
+    // 4. 渲染篩選按鈕
+    function renderFilterButtons() {
+      const container = document.getElementById('filter-buttons');
+      if (!container) return;
+
+      const filters = [
+        { id: 'all', label: '全部組別' },
+        ...divisionsData.map(d => ({ id: d.id, label: d.shortName }))
+      ];
+
+      container.innerHTML = filters.map(f => {
+        const isActive = state.selectedDivision === f.id && state.selectedTrack === 'all';
+        const btnClass = isActive
+          ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/20 transition-all'
+          : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800/80 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700/60 transition-all';
+        return `<button onclick="selectDivisionFilter('${f.id}')" class="${btnClass}">${f.label}</button>`;
+      }).join('');
+    }
+
+    // 切換組別篩選
+    function selectDivisionFilter(divisionId) {
+      state.selectedDivision = divisionId;
+      state.selectedTrack = 'all'; // 切換特定組別時清除技術方向篩選
+      renderFilterButtons();
+      renderDivisions();
+    }
+
+    // 處理關鍵字搜尋
+    function handleSearchInput(val) {
+      state.searchQuery = val.trim();
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (state.searchQuery.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderDivisions();
+    }
+
+    function clearSearch() {
+      state.searchQuery = '';
+      const input = document.getElementById('search-input');
+      if (input) input.value = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      renderDivisions();
+    }
+
+    function resetFilters() {
+      state.selectedDivision = 'all';
+      state.selectedTrack = 'all';
+      clearSearch();
+      renderFilterButtons();
+      renderDivisions();
+    }
+
+    // 5. 渲染組別與職位卡片網格
+    function renderDivisions() {
+      const grid = document.getElementById('divisions-grid');
+      const emptyState = document.getElementById('empty-state');
+      const resultCount = document.getElementById('result-count');
+      const resetAllBtn = document.getElementById('reset-all-btn');
+
+      const query = state.searchQuery.toLowerCase();
+
+      // 篩選邏輯
+      const filteredDivisions = divisionsData.map(div => {
+        // 檢查組別分類條件
+        if (state.selectedDivision !== 'all' && div.id !== state.selectedDivision) {
+          return null;
+        }
+        // 檢查技術方向條件 (來自首頁引導卡片)
+        if (state.selectedTrack !== 'all' && div.track !== state.selectedTrack) {
+          return null;
+        }
+
+        // 若無搜尋關鍵字，回傳完整組別
+        if (!query) {
+          return div;
+        }
+
+        // 若有搜尋關鍵字，檢查組別名稱/領域是否符合，或篩選符合的職位
+        const divMatches =
+          div.name.toLowerCase().includes(query) ||
+          div.description.toLowerCase().includes(query) ||
+          div.coreAreas.some(a => a.toLowerCase().includes(query));
+
+        const matchedRoles = div.roles.filter(role =>
+          role.title.toLowerCase().includes(query) ||
+          role.enTitle.toLowerCase().includes(query) ||
+          role.skills.some(s => s.toLowerCase().includes(query)) ||
+          role.courses.some(c => c.toLowerCase().includes(query)) ||
+          role.companies.toLowerCase().includes(query)
+        );
+
+        if (divMatches) {
+          return div; // 組別本身符合，顯示所有職位
+        } else if (matchedRoles.length > 0) {
+          return { ...div, roles: matchedRoles }; // 僅顯示符合搜尋的職位
+        }
+        return null;
+      }).filter(Boolean);
+
+      // 更新狀態列文字
+      const hasActiveFilter = state.selectedDivision !== 'all' || state.selectedTrack !== 'all' || query.length > 0;
+      if (hasActiveFilter) {
+        resetAllBtn.classList.remove('hidden');
+      } else {
+        resetAllBtn.classList.add('hidden');
+      }
+
+      const trackNames = {
+        hardware: '偏硬體電路與系統',
+        software: '偏軟體開發與演算法',
+        physics: '偏物理特性與晶圓製程'
+      };
+
+      if (filteredDivisions.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        resultCount.textContent = '共找到 0 個符合條件的組別';
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      const totalRoles = filteredDivisions.reduce((acc, d) => acc + d.roles.length, 0);
+      let statusText = `顯示 ${filteredDivisions.length} 個組別、共 ${totalRoles} 項工程師職位`;
+      if (state.selectedTrack !== 'all') {
+        statusText += `（已篩選方向：${trackNames[state.selectedTrack]}）`;
+      }
+      resultCount.textContent = statusText;
+
+      // 產生卡片 HTML
+      grid.innerHTML = filteredDivisions.map(div => {
+        const badgeStyles = {
+          cyan: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
+          blue: 'bg-blue-500/15 text-blue-300 border-blue-500/30',
+          indigo: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
+          emerald: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+          amber: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+          purple: 'bg-purple-500/15 text-purple-300 border-purple-500/30',
+        }[div.badgeColor] || 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30';
+
+        const coreAreasHtml = div.coreAreas.map(area =>
+          `<span class="px-2.5 py-1 rounded-lg bg-slate-950/90 border border-slate-800 text-slate-300 text-xs">${area}</span>`
+        ).join('');
+
+        const rolesHtml = div.roles.map(role => `
+          <div onclick="openRoleModal('${div.id}', '${role.id}')" class="group cursor-pointer p-3.5 rounded-xl bg-slate-950/80 hover:bg-slate-800/90 border border-slate-800/90 hover:border-cyan-500/50 transition-all flex items-center justify-between gap-3">
+            <div>
+              <div class="font-bold text-sm sm:text-base text-white group-hover:text-cyan-300 transition-colors flex items-center gap-2">
+                <span>${role.title}</span>
+              </div>
+              <div class="text-xs text-slate-400 mt-0.5 line-clamp-1">
+                關鍵技能：${role.skills.slice(0, 3).join(' · ')}
+              </div>
+            </div>
+            <span class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-400 group-hover:bg-cyan-500 group-hover:text-slate-950 text-xs font-bold transition-colors">
+              <span>查看職位詳情</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </span>
+          </div>
+        `).join('');
+
+        return `
+          <article class="rounded-2xl bg-slate-900 border border-slate-800/90 p-6 flex flex-col justify-between shadow-lg hover:border-slate-700 transition-colors">
+            <div>
+              <!-- 組別標籤與標題 -->
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full text-xs font-bold border ${badgeStyles}">
+                  ${div.trackLabel}
+                </span>
+                <span class="text-xs font-mono text-slate-500 uppercase">${div.id.toUpperCase()} DIVISION</span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-2.5">${div.name}</h2>
+              <p class="text-sm text-slate-400 leading-relaxed mb-5">${div.description}</p>
+
+              <!-- 核心修課領域 -->
+              <div class="mb-6">
+                <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">核心修課領域</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${coreAreasHtml}
+                </div>
+              </div>
+            </div>
+
+            <!-- 代表性職位清單 -->
+            <div class="pt-4 border-t border-slate-800/80">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold text-cyan-400 uppercase tracking-wider">代表性工程師職位（點擊查看詳情）</span>
+                <span class="text-xs text-slate-500">${div.roles.length} 項職位</span>
+              </div>
+              <div class="space-y-2.5">
+                ${rolesHtml}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // 6. Modal 彈跳視窗控制
+    function openRoleModal(divisionId, roleId) {
+      const division = divisionsData.find(d => d.id === divisionId);
+      if (!division) return;
+      const role = division.roles.find(r => r.id === roleId);
+      if (!role) return;
+
+      document.getElementById('modal-division-badge').textContent = division.name;
+      document.getElementById('modal-degree-badge').textContent = role.degree;
+      document.getElementById('modal-role-title').textContent = role.title;
+      document.getElementById('modal-role-en').textContent = role.enTitle;
+
+      // 填入日常工作內容
+      document.getElementById('modal-duties').innerHTML = role.duties
+        .map(duty => `<li>${duty}</li>`)
+        .join('');
+
+      // 填入必備技能樹
+      document.getElementById('modal-skills').innerHTML = role.skills
+        .map(skill => `<span class="px-3 py-1.5 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-300 text-xs font-semibold">${skill}</span>`)
+        .join('');
+
+      // 填入建議修課清單
+      document.getElementById('modal-courses').innerHTML = role.courses
+        .map(course => `<span class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 text-xs font-medium">${course}</span>`)
+        .join('');
+
+      // 填入代表企業
+      document.getElementById('modal-companies').textContent = role.companies;
+
+      // Footer 快捷篩選按鈕
+      const filterSameDivBtn = document.getElementById('modal-search-skill-btn');
+      filterSameDivBtn.onclick = () => {
+        closeRoleModal();
+        selectDivisionFilter(division.id);
+      };
+
+      const modal = document.getElementById('role-modal');
+      modal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeRoleModal() {
+      const modal = document.getElementById('role-modal');
+      modal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    // 支援 ESC 鍵關閉 Modal
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeRoleModal();
+      }
+    });
+
+    // 初始化渲染
+    window.addEventListener('DOMContentLoaded', () => {
+      renderFilterButtons();
+      renderDivisions();
+    });
+  </script>
+</body>
+</html>
